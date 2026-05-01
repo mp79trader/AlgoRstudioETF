@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LLAMA IA v1.0 | Inteligencia Artificial para Trading</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a; /* Slate 900 */
+      --card-bg: #1e293b; /* Slate 800 */
+      --text: #f8fafc; /* Slate 50 */
+      --text-muted: #94a3b8; /* Slate 400 */
+      --primary: #3b82f6; /* Blue 500 */
+      --primary-glow: rgba(59, 130, 246, 0.5);
+      --accent: #06b6d4; /* Cyan 500 */
+      --border: #334155; /* Slate 700 */
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    
+    /* Header */
+    header {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+    
+    .container {
+      max-width: 1280px;
+      margin: 32px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      margin: 0 0 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    
+    /* Form */
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: white;
+      font-family: inherit;
+      box-sizing: border-box;
+      transition: all 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .btn-outline:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+    
+    /* Presets */
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .preset-btn {
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      background: #334155;
+      border: 1px solid transparent;
+      border-radius: 99px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .preset-btn:hover { background: #475569; color: white; }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      gap: 32px;
+    }
+    .tab {
+      padding: 12px 0;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent); }
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    
+    .tab-content { display: none; animation: fadeIn 0.3s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .kpi-val { font-size: 1.75rem; font-weight: 700; color: white; margin-bottom: 4px; }
+    
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { text-align: left; padding: 16px; border-bottom: 1px solid var(--border); color: var(--text-muted); font-weight: 500; }
+    td { padding: 16px; border-bottom: 1px solid var(--border); color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    
+    .tag { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+    .tag.buy { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .tag.sell { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .tag.hold { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    
+    /* Verdict */
+    .verdict-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 1) 0%, rgba(15, 23, 42, 1) 100%);
+      border: 1px solid var(--primary);
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+    }
+    .verdict-icon { font-size: 2.5rem; }
+    .verdict-text h3 { margin: 0 0 8px; color: white; font-size: 1.25rem; }
+    .verdict-text p { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      margin-top: 60px;
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer .socials { margin-top: 16px; display: flex; justify-content: center; gap: 16px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>LLAMA IA <span style="font-weight:300;opacity:0.7">v1.0</span></h1>
+  <div style="display:flex;align-items:center;gap:16px">
+    <span class="badge">AI TRADING</span>
+    <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem">Docs</a>
+    <a href="#" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem">Soporte</a>
+  </div>
+</header>
+
+<div class="container">
+  
+  <!-- SIDEBAR CONFIG -->
+  <aside>
+    <form method="post" action="/run" id="configForm">
+      <div class="card">
+        <h2>Panel de Control
+           <span style="font-size:0.75rem;color:var(--primary);cursor:pointer;opacity:0.8" onclick="toggleAdv()">⚙️ Avanzado</span>
+        </h2>
+        
+        <div class="presets">
+          <div class="preset-btn" onclick="applyPreset('core')">Core US</div>
+          <div class="preset-btn" onclick="applyPreset('tech')">Tech IA</div>
+          <div class="preset-btn" onclick="applyPreset('defensive')">Defensive</div>
+          <div class="preset-btn" onclick="applyPreset('allweather')">All Weather</div>
+        </div>
+
+        <div class="form-group">
+          <label>MOTOR DE INTELIGENCIA</label>
+          <select name="engine" id="engine">
+            <option value="basic" {% if form.engine=='basic' %}selected{% endif %}>Básico (Momentum/Vol)</option>
+            <option value="pro" {% if form.engine=='pro' %}selected{% endif %}>PRO (Algoritmo Genético + ML)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>ACTIVOS (TICKERS)</label>
+          <input name="tickers" id="tickers" value="{{ form.tickers | default('VOO,XLK,GLD,TLT') }}" required placeholder="ej. SPY, QQQ, GLD"/>
+        </div>
+
+        <div class="form-group">
+          <label>BENCHMARK</label>
+          <input name="benchmark" id="benchmark" value="{{ form.benchmark | default('SPY') }}"/>
+        </div>
+
+        <div class="form-group">
+          <label>REBALANCEO</label>
+          <select name="rebalance" id="rebalance">
+            <option value="M" {% if form.rebalance=='M' %}selected{% endif %}>Mensual</option>
+            <option value="W" {% if form.rebalance=='W' %}selected{% endif %}>Semanal</option>
+            <option value="Q" {% if form.rebalance=='Q' %}selected{% endif %}>Trimestral</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>FECHA INICIO</label>
+          <input name="start" id="start" value="{{ form.start | default('2020-01-01') }}"/>
+        </div>
+        
+        <div id="adv-settings" style="display:none;border-top:1px solid var(--border);padding-top:16px;margin-top:16px">
+          <div class="form-group">
+            <label>CAPITAL INICIAL ($)</label>
+            <input name="capital" type="number" value="{{ form.capital | default(10000) }}"/>
+          </div>
+          <div class="form-group">
+            <label>VOLATILIDAD OBJETIVO</label>
+            <input name="target_vol" type="number" step="0.01" value="{{ form.target_vol | default(0.10) }}"/>
+          </div>
+          <div class="form-group">
+            <label>COSTOS (BPS)</label>
+            <input name="costs_bps" type="number" value="{{ form.costs_bps | default(5) }}"/>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top:12px">
+          INICIAR ANÁLISIS IA
+        </button>
+      </div>
+    </form>
+    
+    <div class="card" style="text-align:center;background:linear-gradient(180deg, #1e293b 0%, #0f172a 100%)">
+      <h3 style="color:white;margin-top:0">Plan Premium</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted)">Accede a modelos GPT-4o y Order Flow en tiempo real.</p>
+      <button class="btn btn-outline" style="font-size:0.8rem">Actualizar Plan</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    {% if error %}
+    <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#fca5a5;padding:16px;border-radius:12px;margin-bottom:24px">
+      <strong>⚠️ Error del Sistema:</strong> {{ error }}
+    </div>
+    {% endif %}
+
+    {% if kpis %}
+    <!-- Verdict -->
+    <div class="verdict-box">
+      <div class="verdict-icon">
+        {% if kpis[0].Strategy > kpis[0].Benchmark %}🚀{% else %}📉{% endif %}
+      </div>
+      <div class="verdict-text">
+        <h3>Veredicto IA: {% if kpis[0].Strategy > kpis[0].Benchmark %}Estrategia Alpha Generada{% else %}Rendimiento Subóptimo{% endif %}</h3>
+        <p>El modelo ha detectado un retorno anualizado del <strong style="color:var(--accent)">{{ '%.1f'|format(kpis[0].Strategy*100) }}%</strong>, superando al benchmark ({{ '%.1f'|format(kpis[0].Benchmark*100) }}%) con un Sharpe Ratio de {{ '%.2f'|format(kpis[2].Strategy) }}.</p>
+      </div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card">
+      <div class="tabs">
+        <div class="tab active" onclick="showTab('overview')">KPIs & Métricas</div>
+        <div class="tab" onclick="showTab('chart')">Gráfico de Equity</div>
+        <div class="tab" onclick="showTab('plan')">Señales de Trading</div>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div id="overview" class="tab-content active">
+        <div class="kpi-grid">
+          {% for row in kpis %}
+          <div class="kpi-card">
+            <div class="kpi-label">{{ row.Metric }}</div>
+            <div class="kpi-val" style="color:{% if row.Strategy >= row.Benchmark %}var(--success){% else %}white{% endif %}">
+              {% if row.Metric in ['CAGR','Vol (%)','MaxDD (%)','Win Rate'] %}
+                {{ '%.1f'|format(row.Strategy*100) if row.Strategy is not none else '0.0' }}%
+              {% else %}
+                {{ '%.2f'|format(row.Strategy) if row.Strategy is not none else '0.00' }}
+              {% endif %}
+            </div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">Benchmark: {{ '%.1f'|format(row.Benchmark*100) if row.Metric in ['CAGR','Vol (%)','MaxDD (%)'] else '%.2f'|format(row.Benchmark) }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- CHART TAB -->
+      <div id="chart" class="tab-content">
+        <div style="height:400px;width:100%">
+          <canvas id="eqChart"></canvas>
+        </div>
+      </div>
+
+      <!-- PLAN TAB -->
+      <div id="plan" class="tab-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h3 style="margin:0;font-size:1.1rem">Señales Generadas por IA</h3>
+          <button type="submit" form="configForm" formaction="/export" class="btn btn-outline" style="width:auto;padding:8px 16px;font-size:0.85rem">
+            📥 Descargar CSV
+          </button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ACTIVO</th>
+              <th>SEÑAL</th>
+              <th>PESO / MOMENTUM</th>
+              <th>ANÁLISIS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in plan %}
+            <tr>
+              <td style="font-weight:600;color:white">{{ p.Ticker }}</td>
+              <td>
+                {% set s = p.Signal | lower %}
+                <span class="tag {{ 'buy' if 'buy' in s else 'sell' if 'sell' in s or 'reduce' in s else 'hold' }}">
+                  {{ p.Signal }}
+                </span>
+              </td>
+              <td>{{ p.Momentum6m }}%</td>
+              <td style="color:var(--text-muted);font-size:0.85rem">{{ p.Reason }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+    {% else %}
+    <div class="card" style="text-align:center;padding:80px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px">
+      <div style="font-size:4rem;margin-bottom:24px;background:linear-gradient(to bottom, #3b82f6, #06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent">🧠</div>
+      <h2 style="font-size:2rem;margin-bottom:16px;color:white">Bienvenido a LLAMA IA</h2>
+      <p style="color:var(--text-muted);max-width:500px;margin:0 auto 32px;font-size:1.1rem">
+        Tu experto en trading algorítmico. Selecciona una estrategia o usa un preset para que nuestra IA analice el mercado por ti.
+      </p>
+      <div style="display:flex;gap:16px">
+        <button class="btn btn-primary" style="width:auto" onclick="applyPreset('core');document.getElementById('configForm').submit()">
+          Demo Estrategia Core
+        </button>
+        <button class="btn btn-outline" style="width:auto" onclick="applyPreset('allweather');document.getElementById('configForm').submit()">
+          Demo All Weather (Pro)
+        </button>
+      </div>
+    </div>
+    {% endif %}
+  </main>
+</div>
+
+<footer>
+  <div class="container" style="display:block">
+    <p>&copy; 2025 LLAMA IA Systemas. Todos los derechos reservados.</p>
+    <p style="font-size:0.8rem;opacity:0.6">
+      Advertencia de riesgo: El trading conlleva riesgos significativos. La IA proporciona análisis, no consejos financieros vinculantes.
+    </p>
+    <div class="socials">
+      <a href="#">Términos</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Contacto</a>
+    </div>
+    <p style="margin-top:20px;color:var(--primary)">nbm.systemas.ar@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+  // Chart.js Dark Mode Defaults
+  Chart.defaults.color = '#94a3b8';
+  Chart.defaults.borderColor = '#334155';
+
+  function showTab(id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+
+  function toggleAdv() {
+    const el = document.getElementById('adv-settings');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function applyPreset(type) {
+    const sets = {
+      'core': {t: 'VOO,AGG,GLD', e: 'basic'},
+      'tech': {t: 'QQQ,XLK,SMH,VGT', e: 'basic'},
+      'defensive': {t: 'USMV,TLT,XLP,GLD', e: 'basic'},
+      'allweather': {t: 'SPY,TLT,IEF,GLD,DBC', e: 'pro'}
+    };
+    if (sets[type]) {
+      document.getElementById('tickers').value = sets[type].t;
+      document.getElementById('engine').value = sets[type].e;
+    }
+  }
+
+  {% if equity_values %}
+  const ctx = document.getElementById('eqChart').getContext('2d');
+  
+  // Create gradient
+  const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+  gradient.addColorStop(0, 'rgba(6, 182, 212, 0.2)');
+  gradient.addColorStop(1, 'rgba(6, 182, 212, 0)');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: {{ equity_dates|tojson }},
+      datasets: [
+        {
+          label: 'Estrategia IA',
+          data: {{ equity_values|tojson }},
+          borderColor: '#06b6d4',
+          backgroundColor: gradient,
+          borderWidth: 2,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 0,
+          pointHoverRadius: 4
+        },
+        {
+          label: 'Benchmark (SPY)',
+          data: {{ benchmark_values|tojson }},
+          borderColor: '#64748b',
+          borderWidth: 2,
+          borderDash: [5, 5],
+          fill: false,
+          tension: 0.3,
+          pointRadius: 0,
+          pointHoverRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { intersect: false, mode: 'index' },
+      plugins: { 
+        legend: { position: 'top', labels: { color: '#f8fafc' } }, 
+        tooltip: { 
+          backgroundColor: '#1e293b', 
+          titleColor: '#f8fafc', 
+          bodyColor: '#cbd5e1', 
+          borderColor: '#334155', 
+          borderWidth: 1 
+        } 
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 8, color: '#94a3b8' } },
+        y: { grid: { borderDash: [2, 4], color: '#334155' }, ticks: { callback: v => '$' + v.toLocaleString(), color: '#94a3b8' } }
+      }
+    }
+  });
+  {% endif %}
+</script>
+</body>
+</html>

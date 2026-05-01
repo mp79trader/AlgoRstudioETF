@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pandas
+numpy
+yfinance
+jinja2
+python-multipart
+scikit-learn
+deap
+ta
+plotly
+seaborn
+matplotlib
+pandas-datareader
